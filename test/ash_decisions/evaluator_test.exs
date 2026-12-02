@@ -446,6 +446,31 @@ defmodule AshDecisions.EvaluatorTest do
     end
   end
 
+  describe "the typespec" do
+    # Callers hand the evaluator a plain map shaped like a definition (ash_compliance does).
+    # A `struct()` argument type makes Dialyzer decide those calls can never succeed.
+    test "evaluate/3, evaluate!/3 and flush_cache/1 accept a plain definition map" do
+      {:ok, specs} = Code.Typespec.fetch_specs(Evaluator)
+
+      for {name, arity} <- [evaluate: 3, evaluate!: 3, flush_cache: 1] do
+        {_, clauses} = List.keyfind!(specs, {name, arity}, 0)
+
+        for {:type, _, :fun, [{:type, _, :product, args}, _ret]} <- clauses do
+          refute inspect(args) =~ ":struct", "#{name}/#{arity} must not be typed struct()"
+        end
+      end
+    end
+
+    test "a plain map definition evaluates" do
+      plain = Map.new(definition(@discount, "plain"))
+
+      assert {:ok, %{definition_key: "plain"}} =
+               Evaluator.evaluate(plain, %{"orderTotal" => 10, "customerTier" => "gold"},
+                 record: false
+               )
+    end
+  end
+
   describe "require_inputs: :declared" do
     # Derived from the real fixture: `orderTotal` is still declared and still read by the
     # table, but the decision no longer requires it through an `informationRequirement`.
