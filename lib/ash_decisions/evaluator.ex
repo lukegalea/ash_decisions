@@ -70,6 +70,14 @@ defmodule AshDecisions.Evaluator do
   @cache_prefix {__MODULE__, :model}
   @default_timeout_ms 1_000
 
+  @typedoc """
+  Anything shaped like a published definition: a `Definition` struct, or a plain map carrying
+  `:key`, `:version`, `:xml` and `:content_hash` (and `:graph`, which may be `nil`). The
+  evaluator only reads those fields, and callers such as `AshCompliance` hand it the plain map.
+  A `struct()` spec would make Dialyzer treat every such call as one that never succeeds.
+  """
+  @type definition :: map()
+
   @typedoc "What an evaluation produced, plus the provenance of the thing that produced it."
   @type result :: %{
           outputs: term(),
@@ -112,7 +120,7 @@ defmodule AshDecisions.Evaluator do
       declares is not a key of `inputs`. Default `nil`: a missing input evaluates as `null`.
     * `:evaluation_resource`, `:scope`, `:correlation_id` — how and where to record.
   """
-  @spec evaluate(struct(), map(), keyword()) :: {:ok, result()} | {:error, term()}
+  @spec evaluate(definition(), map(), keyword()) :: {:ok, result()} | {:error, term()}
   def evaluate(definition, inputs, opts \\ []) when is_map(inputs) do
     started = System.monotonic_time(:microsecond)
 
@@ -167,7 +175,7 @@ defmodule AshDecisions.Evaluator do
   end
 
   @doc "Like `evaluate/3`, raising on failure."
-  @spec evaluate!(struct(), map(), keyword()) :: result()
+  @spec evaluate!(definition(), map(), keyword()) :: result()
   def evaluate!(definition, inputs, opts \\ []) do
     case evaluate(definition, inputs, opts) do
       {:ok, result} -> result
@@ -181,7 +189,7 @@ defmodule AshDecisions.Evaluator do
   Only useful in tests and after a hot upgrade that changes the engine: a published definition
   cannot change, so nothing else can invalidate an entry.
   """
-  @spec flush_cache(struct() | :all) :: :ok
+  @spec flush_cache(definition() | :all) :: :ok
   def flush_cache(:all) do
     prefix = @cache_prefix
 
