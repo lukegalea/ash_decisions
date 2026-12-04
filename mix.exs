@@ -86,7 +86,7 @@ defmodule AshDecisions.MixProject do
       {:jason, "~> 1.2"},
       # The Ash layer. `ash_postgres` is the data layer every generated resource
       # declares unless a host's base resource declares one instead.
-      {:ash, "~> 3.0"},
+      {:ash, "~> 3.39"},
       {:ash_postgres, "~> 2.0"},
       # The dmn-js editor LiveView. A hard dependency rather than optional, the
       # same way ash_bpmn declares it: the editor is half of what this package is
