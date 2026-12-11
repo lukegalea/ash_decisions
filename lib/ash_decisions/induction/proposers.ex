@@ -32,6 +32,7 @@ defmodule AshDecisions.Induction.Proposers do
   @behaviour AshInduction.Proposer
 
   alias AshDecisions.Induction.Space
+  alias Boxic.DMN
   alias Boxic.DMN.Authoring.DecisionTable
   alias Boxic.DMN.Model
 
@@ -132,8 +133,15 @@ defmodule AshDecisions.Induction.Proposers do
     end
   end
 
-  defp apply_edit(parent, :rule_drop, _cases, _allowed, decision, rng) do
-    {rule, rng} = draw_rule(parent, decision, rng)
+  defp apply_edit(parent, :rule_drop, cases, _allowed, decision, rng) do
+    # Feasibility gate: only a rule the corpus SPEAKS ABOUT may be dropped.
+    # A rule no recorded case matches is unobservable in the optimise
+    # split — dropping it lowers complexity for free while silently
+    # changing answers the evidence never exercises (a refusal the held-out
+    # side depends on, say). Matched ids come from the engine's own trace.
+    matched = matched_rule_ids(parent, cases, decision)
+    droppable = Enum.filter(rules(parent, decision), &(&1.id in matched))
+    {rule, rng} = draw(droppable, rng)
     last? = rule != nil and Space.rule_count(parent, decision) == 1
 
     case {rule, last?} do
@@ -154,12 +162,48 @@ defmodule AshDecisions.Induction.Proposers do
     end
   end
 
+  defp matched_rule_ids(parent, cases, decision) do
+    cases
+    |> MapSet.new(fn case ->
+      case DMN.evaluate_with_trace(parent, decision, case.inputs) do
+        {:ok, _value, %{matched_rules: ids}} -> ids
+        _ -> []
+      end
+    end)
+    |> MapSet.new()
+    |> MapSet.to_list()
+  end
+
+  defp rules(parent, decision) do
+    case Space.table(parent, decision) do
+      nil -> []
+      table -> table.rules
+    end
+  end
+
   # The recorded case becomes equalities on exactly its own inputs and the
   # answer it recorded — never a range the evidence does not justify.
 
   defp input_literals(table, %{inputs: inputs}) do
-    Enum.map(table.inputs, fn clause -> literal(inputs[clause.expression]) end)
+    Enum.map(table.inputs, fn clause ->
+      literal_for(clause, inputs[clause.expression])
+    end)
   end
+
+  # The literal speaks the clause's type. A recorded numeric input arrives
+  # as its string spelling (the engine's context carries numbers as
+  # strings); a number-typed clause's equality is the unquoted literal —
+  # a quoted string never matches a number, and the counterexample move
+  # would be dead on every numeric table.
+  defp literal_for(%{type_ref: type_ref}, value)
+       when type_ref in ["number", "integer"] and is_binary(value) do
+    case Integer.parse(value) do
+      {int, ""} -> Integer.to_string(int)
+      _ -> literal(value)
+    end
+  end
+
+  defp literal_for(_clause, value), do: literal(value)
 
   defp output_literals(table, %{expected: expected}) do
     values =
