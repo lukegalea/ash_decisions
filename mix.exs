@@ -82,6 +82,12 @@ defmodule AshDecisions.MixProject do
       {:boxic_dmn,
        github: "lukegalea/boxic_dmn", ref: "6280f2fa89d711f7bf7b058cd2dc416f2f0dbc1f"},
       {:boxic_feel, "~> 0.2"},
+      # The search kernel behind `AshDecisions.Induction` (Space, Proposers,
+      # Scorer): mined candidate tables are data the kernel evolves under
+      # seeded, budgeted search. Zero-dependency and pure, so it adds
+      # nothing else to a consumer's graph.
+      {:ash_induction,
+       github: "lukegalea/ash_induction", ref: "0d3cda8e48742482b822b92fb335a7632fd77a25"},
       {:decimal, "~> 3.1"},
       {:jason, "~> 1.2"},
       # The Ash layer. `ash_postgres` is the data layer every generated resource
