@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Luke Galea
+#
+# SPDX-License-Identifier: MIT
+
 defmodule AshDecisions.Induction.Proposers do
   @moduledoc """
   The bounded, pure proposers for the decision-table Space (the plan's

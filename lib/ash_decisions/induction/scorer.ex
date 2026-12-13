@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Luke Galea
+#
+# SPDX-License-Identifier: MIT
+
 defmodule AshDecisions.Induction.Scorer do
   @moduledoc """
   The decision-table scorer: 0.0 for the answer the case expects, 1.0 for
@@ -11,6 +15,8 @@ defmodule AshDecisions.Induction.Scorer do
   """
 
   @behaviour AshInduction.Scorer
+
+  alias AshDecisions.Induction.Space
 
   # An engine refusal costs double: the table did not answer, which is
   # worse than answering wrong (the kernel never hands one over — a Space
@@ -42,7 +48,7 @@ defmodule AshDecisions.Induction.Scorer do
   defp answer(value), do: value
 
   defp rule_count(candidate, %{decision: name}),
-    do: AshDecisions.Induction.Space.rule_count(candidate, name)
+    do: Space.rule_count(candidate, name)
 
   defp rule_count(_candidate, _context), do: 0
 end
