@@ -13,6 +13,11 @@ defmodule AshDecisions.Test.Definition do
     domain: AshDecisions.Test.Domain,
     repo: AshDecisions.TestRepo
 
+  # Test-only: the host's own lock, taken with every write. Off unless a test turns it on.
+  changes do
+    change(AshDecisions.Test.Audited, on: [:create, :update, :destroy])
+  end
+
   policies do
     bypass do
       authorize_if(always())

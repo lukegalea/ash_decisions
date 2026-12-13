@@ -532,6 +532,8 @@ defmodule AshDecisions.Resources.Definition.StillDraft do
 
   # Re-reads the row being discarded, locked, inside the action's transaction, and
   # refuses unless it is still a draft. See "The lifecycle" in the macro's moduledoc.
+  # The host's own lock comes before the row's (`AshDecisions.LockOrder`): publishing the
+  # draft takes them that way round.
 
   use Ash.Resource.Change
 
@@ -543,6 +545,8 @@ defmodule AshDecisions.Resources.Definition.StillDraft do
   end
 
   defp still_draft(changeset) do
+    :ok = AshDecisions.LockOrder.host_lock!(changeset.tenant)
+
     id = changeset.data.id
     opts = AshDecisions.Scope.engine(AshDecisions.Scope.from_changeset(changeset))
 
