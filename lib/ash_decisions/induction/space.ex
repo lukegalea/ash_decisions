@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Luke Galea
+#
+# SPDX-License-Identifier: MIT
+
 defmodule AshDecisions.Induction.Space do
   @moduledoc """
   The decision-table Space (the Ash Synthesis plan's S2): search over the closed

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Luke Galea
+#
+# SPDX-License-Identifier: MIT
+
 defmodule AshDecisions.Induction.SpaceTest do
   @moduledoc """
   The decision-table Space, extracted from the host that first mined one
