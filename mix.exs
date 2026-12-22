@@ -68,7 +68,7 @@ defmodule AshDecisions.MixProject do
   defp deps do
     [
       # Test-only: the static checks behind test/serial_files_guard_test.exs.
-      {:scoped_env, github: "lukegalea/scoped_env", tag: "v0.1.0", only: :test, runtime: false},
+      {:scoped_env, github: "lukegalea/scoped_env", tag: "v0.2.0", only: :test, runtime: false},
       # The decision engine itself. `boxic_dmn` is a native Elixir DMN 1.5
       # loader/validator/evaluator and `boxic_feel` is its FEEL parser and
       # evaluator; both are Apache-2.0. See docs/adr -- this package is an Ash
