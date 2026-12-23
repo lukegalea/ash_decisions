@@ -9,7 +9,7 @@ defmodule AshDecisions.Feel do
   Everything else — the compiler, the resources, anything a host writes on top —
   goes through `parse/2`, `evaluate/3`, `evaluate_unary_test/4` and `print/1`.
   That is a deliberate constraint rather than a tidiness preference. The engine
-  is adopted, not written (see the README), and an adopted engine is a thing you
+  is adopted, not written (see documentation/topics/what-is-in-it.md), and an adopted engine is a thing you
   may one day have to replace; keeping the calls in one module makes that a
   rewrite of one file instead of a sweep through every expression site in the
   package.

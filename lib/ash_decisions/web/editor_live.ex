@@ -79,7 +79,7 @@ defmodule AshDecisions.Web.EditorLive do
   The hook object is `AshDecisionsEditor` from `priv/js/ash_decisions_editor.js`.
   `priv/js/hooks.js` exports the package's hooks with the events each one handles,
   for hosts that build their `hooks` programmatically or load hook code lazily —
-  see the README.
+  see documentation/topics/editor-hook.md.
   """
 
   use Phoenix.Component

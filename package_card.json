@@ -1,0 +1,83 @@
+{
+  "status": {
+    "stage": "early",
+    "note": "0.x and git only. Requires `ash_induction`, which is source-available, not open source."
+  },
+  "spectrum": {
+    "rung": "declaration",
+    "note": "A decision table answers from its inputs. It never acts, validates or authorizes."
+  },
+  "links": {
+    "domain_map": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md",
+    "spectrum": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum"
+  },
+  "works_with": [
+    {
+      "package": "ash_induction",
+      "enables": "Search for candidate decision tables from recorded cases, for a person to review.",
+      "evidence": "lib/ash_decisions/induction/space.ex"
+    },
+    {
+      "package": "ash_bpmn",
+      "enables": "A business rule task picks a decision and routes on its answer, through a resolver the host writes.",
+      "evidence": "lib/ash_decisions/catalogue.ex"
+    },
+    {
+      "package": "ash_judgments",
+      "enables": "A generated evidence band table lands as a decision: checked, then drafted or published.",
+      "evidence": "lib/ash_decisions/band_table.ex"
+    },
+    {
+      "package": "ash_compliance",
+      "enables": "Separation-of-duties rules evaluated as decisions.",
+      "evidence": "lib/ash_decisions/evaluator.ex"
+    },
+    {
+      "package": "ash_agent_tools",
+      "enables": "Coding agents that list your decisions and try one against inputs without recording anything.",
+      "evidence": "lib/ash_decisions/catalogue.ex"
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "`AshDecisions.Resources.Definition`, `Evaluation`",
+      "kind": "resource macros: versioned definitions and the evaluation record",
+      "evidence": "lib/ash_decisions/resources/definition.ex"
+    },
+    {
+      "name": "`AshDecisions.Evaluator.evaluate/3`",
+      "kind": "function: run a decision",
+      "evidence": "lib/ash_decisions/evaluator.ex"
+    },
+    {
+      "name": "`AshDecisions.Compiler`, `Verifier`",
+      "kind": "publish-time compile and table checks",
+      "evidence": "lib/ash_decisions/verifier.ex"
+    },
+    {
+      "name": "`AshDecisions.Diff`, `Replay`",
+      "kind": "what a new version changes",
+      "evidence": "lib/ash_decisions/replay.ex"
+    },
+    {
+      "name": "`AshDecisions.Web.EditorLive`, `TryLive`",
+      "kind": "LiveViews: the dmn-js editor and a trial page",
+      "evidence": "lib/ash_decisions/web/editor_live.ex"
+    },
+    {
+      "name": "`mix ash_decisions.tck`",
+      "kind": "mix task: the DMN conformance run",
+      "evidence": "lib/mix/tasks/ash_decisions.tck.ex"
+    }
+  ],
+  "example": "test/ash_decisions/resources_test.exs",
+  "limits": [
+    "It requires `ash_induction`, so an organisation needs a written licence for that package before it can use this one.",
+    "`OUTPUT ORDER` and `RULE ORDER` hit policies, business knowledge models and decision services are refused.",
+    "It compiles decision tables and literal expressions. Other boxed expressions are refused.",
+    "Publish-time checks cannot decide every table. What they cannot decide is recorded and does not block a publish.",
+    "It needs `xmllint` (`libxml2`) at run time.",
+    "DMN 1.3 documents, which `dmn-js` writes, have their namespaces rewritten to 1.5 before the engine loads them.",
+    "The editor needs `dmn-js` in the host's assets. `dmn-js` is under the bpmn.io licence, which requires its watermark to stay visible."
+  ]
+}
