@@ -70,6 +70,12 @@
       "evidence": "lib/mix/tasks/ash_decisions.tck.ex"
     }
   ],
+  "journeys": [
+    {
+      "title": "Read an uncertain judgment",
+      "page": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/journeys/en/read_an_uncertain_judgment.md"
+    }
+  ],
   "example": "test/ash_decisions/resources_test.exs",
   "limits": [
     "It requires `ash_induction`, so an organisation needs a written licence for that package before it can use this one.",
