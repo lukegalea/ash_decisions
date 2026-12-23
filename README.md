@@ -73,10 +73,11 @@ end
 
 - **It requires `ash_induction`, which is source-available, not open source.** Read
   [Licence](#licence) before you install.
-- `ash_decisions` pins `ash_induction` to a commit. If your project also names it, or a dependency
-  such as `ash_agent_tools` does, add
+- `ash_decisions` pins `ash_induction` to a commit. If your project also names it, or another dependency
+  names it without that commit (`ash_mdm` does, as an optional dependency), add
   `{:ash_induction, github: "lukegalea/ash_induction", override: true}`.
 - Elixir 1.20 or later, and Postgres (CI runs 16).
+- The generated resources carry policies, so your application needs a SAT solver such as `simple_sat`.
 - `libxml2`: the engine validates documents by running `xmllint`. Without it on `PATH`, no model
   loads.
 - `boxic_dmn` comes from a fork on GitHub, pinned by commit. Mix fetches it for you.

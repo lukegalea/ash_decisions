@@ -41,7 +41,7 @@ the schema, last-digit disagreement in exponentiation, and one decision-service 
 
 Two halves of the toolchain disagree about which DMN they speak:
 
-- **`dmn-js`**, the bpmn.io modeller and the only serious browser DMN editor, has emitted
+- **`dmn-js`**, the bpmn.io modeller this package's editor uses, has emitted
   **DMN 1.3** since its 8.0.0 release and still does at 17.x.
 - **`boxic_dmn`**, the engine, loads **DMN 1.5** and refuses anything else with
   `:dmn_version_mismatch`.
