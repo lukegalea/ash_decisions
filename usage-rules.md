@@ -67,7 +67,9 @@ A decision answers a question; the caller decides what to do with the answer.
    `preload/0` at boot is allowed, never needed).
 10. **Engine calls go through `AshDecisions.Scope`, never `authorize?: false`.** Each generated
     resource declares one bypass on `AshDecisions.Checks.AshDecisionsInteraction`, and a test
-    fails the build if a second `authorize?: false` appears under `lib/`.
+    fails the build if a second `authorize?: false` appears under `lib/`. The bypass covers
+    the actions the package generates and no others: an action you add to a generated
+    resource needs a policy of its own, even for a call made with `Scope.engine/2`.
 11. **A decision can sit on your base resource** via `:base` / `:base_opts`. One ordering rule
     comes with it: a bypass in Ash covers only the policies declared *after* it, and a base
     resource's policies are emitted first — so put `AshDecisions.Checks.AshDecisionsInteraction`
