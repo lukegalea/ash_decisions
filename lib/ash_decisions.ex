@@ -22,8 +22,8 @@ defmodule AshDecisions do
   writes a declared part of a resource's policy set rather than an option at a
   call site.
 
-  There is no `evaluate/3` facade yet. See `README.md` for what exists and what
-  does not; the conformance harness in `AshDecisions.Tck` is what settled which
+  Evaluate with `AshDecisions.Evaluator.evaluate/3`; this module has no facade
+  over it. See `README.md` for what exists and what does not; the conformance harness in `AshDecisions.Tck` is what settled which
   engine all of this sits on.
   """
 end

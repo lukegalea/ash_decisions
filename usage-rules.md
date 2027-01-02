@@ -121,6 +121,13 @@ A decision answers a question; the caller decides what to do with the answer.
     (`40P01`). `config :ash_decisions, host_lock: {MyApp.Audit, :lock!, []}` has the discard
     take that lock first; it is called with the tenant. See `AshDecisions.LockOrder`.
 
+## Evaluating
+
+Call `AshDecisions.Evaluator.evaluate(definition, inputs, opts)`. It is what records the
+`Evaluation`: a call to `AshDecisions.Feel` or to the engine answers and leaves no
+evidence. To record, name where with `evaluation_resource:` and `scope:`; the other options
+are in rule 12. There is no `AshDecisions.evaluate/3`.
+
 ## Publish-time verifiers
 
 A host may gate publication on its own evidence (e.g. "this band table has a
@@ -144,8 +151,9 @@ config (the default) leaves the publish action exactly as it was. See
 ## Landing a generated band table
 
 A calibration pipeline (ash_judgments' `ProposalDmn` renderer is the producing example)
-finishes with a two-band DMN document — the score gates on the earned threshold, `admit`
-above it, `review` below it, and **no default rule**, so a score that is absent or not a
+finishes with a DMN document of two bands or three — the score gates on the earned
+threshold, `admit` above it, `review` below it, for some families a third range at the low
+end, and **no default rule**, so a score that is absent or not a
 number matches no row and the empty match is a refusal. `AshDecisions.BandTable` is where
 that document lands:
 
