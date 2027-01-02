@@ -67,6 +67,8 @@ defmodule AshDecisions.Resources.Definition do
     * `latest_published/1` — the highest published version of a key, as a list.
   """
 
+  alias AshDecisions.Checks.AshDecisionsInteraction
+
   defmacro __using__(opts) do
     repo = Keyword.fetch!(opts, :repo)
     table = Keyword.get(opts, :table, "dmn_definitions")
@@ -112,7 +114,8 @@ defmodule AshDecisions.Resources.Definition do
       # what it deliberately does not claim to be.
       if unquote(policies?) do
         policies do
-          bypass AshDecisions.Checks.AshDecisionsInteraction do
+          bypass {AshDecisionsInteraction,
+                  actions: unquote(AshDecisionsInteraction.engine_actions(:definition))} do
             authorize_if(always())
           end
         end

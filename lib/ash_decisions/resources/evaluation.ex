@@ -55,6 +55,8 @@ defmodule AshDecisions.Resources.Evaluation do
   where only successes are recorded.
   """
 
+  alias AshDecisions.Checks.AshDecisionsInteraction
+
   defmacro __using__(opts) do
     repo = Keyword.fetch!(opts, :repo)
     definition = Keyword.get(opts, :definition)
@@ -95,7 +97,8 @@ defmodule AshDecisions.Resources.Evaluation do
 
       if unquote(policies?) do
         policies do
-          bypass AshDecisions.Checks.AshDecisionsInteraction do
+          bypass {AshDecisionsInteraction,
+                  actions: unquote(AshDecisionsInteraction.engine_actions(:evaluation))} do
             authorize_if(always())
           end
         end
