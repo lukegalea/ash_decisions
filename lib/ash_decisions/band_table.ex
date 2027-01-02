@@ -7,9 +7,10 @@ defmodule AshDecisions.BandTable do
   Lands a generated evidence band table as policy data.
 
   A calibration pipeline — ash_judgments' `Calibration.ProposalDmn` renderer
-  is the producing example — finishes with a two-band DMN document: the score
-  gates on the earned threshold, `admit` above it, `review` below it, and
-  **no default rule**, so a score that is absent or not a number matches no
+  is the producing example — finishes with a DMN document of two bands or
+  three: the score gates on the earned threshold, `admit` above it, `review`
+  below it, for some families a third range at the low end, and **no default
+  rule**, so a score that is absent or not a number matches no
   row and the empty match is a refusal, not a result. That document is this
   module's whole input. This package generates nothing and knows nothing
   about calibration: the band table arrives finished, and it arrives as DMN —
